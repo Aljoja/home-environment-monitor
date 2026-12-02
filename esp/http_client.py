@@ -1,4 +1,4 @@
-import urequests
+import urequests # pyright: ignore[reportMissingImports]
 import json
 from config import PC_IP
 

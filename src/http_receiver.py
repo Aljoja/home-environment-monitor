@@ -18,6 +18,7 @@ def measurement_from_payload(payload: dict) -> Measurement:
     Returns:
         Measurement: A Measurement object representing the received data.
     """
+    device_id = payload['device_id']
     temperature = payload['temperature']
     pressure = payload['pressure']
     humidity = payload['humidity']
@@ -32,7 +33,7 @@ def measurement_from_payload(payload: dict) -> Measurement:
         raise ValueError("Humidity must be a number")
 
     return Measurement(
-        device_id='esp8266_1',  # You can modify this to extract from payload if needed
+        device_id=device_id,
         temperature_c=temperature,
         pressure_hpa=pressure,
         humidity_pct=humidity,
@@ -72,7 +73,7 @@ class MeasurementHandler(BaseHTTPRequestHandler):
             return
 
         # Append to csv
-        append_measurement_to_csv(measurement, "esp_measurements.csv")
+        append_measurement_to_csv(measurement, "esp_   measurements.csv")
         print("Received measurement:")
         print(measurement)
 

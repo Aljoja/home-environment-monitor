@@ -1,15 +1,19 @@
 """
 commands:
-mpremote connect COM3 fs cp sensor_reader.py :sensor_reader.py
-mpremote connect COM3 fs cp http_client.py :http_client.py
-mpremote connect COM3 fs cp wifi_manager.py :wifi_manager.py
+mpremote connect COM3 repl (serial log)
+mpremote connect COM3 fs cp esp/sensor_reader.py :/sensor_reader.py
+mpremote connect COM3 fs cp esp/http_client.py :/http_client.py
+mpremote connect COM3 fs cp esp/wifi_manager.py :/wifi_manager.py
+mpremote connect COM3 fs cp esp/config.py :/config.py
+mpremote connect COM3 fs cp esp/main.py :/main.py
 python http_receiver.py
-mpremote connect COM3 run main.py
+mpremote connect COM3 run esp/main.py
 """
 import time
 from wifi_manager import connect_wifi, isconnected
 from sensor_reader import read_environment
 from http_client import send_measurement
+from config import DEVICE_ID
 
 # Connect to Wi-Fi
 connect_wifi()
@@ -22,7 +26,7 @@ while True:
 
     # Read sensor data
     measurement = read_environment()
-
+    measurement["device_id"] = DEVICE_ID
     print("Sending:")
     print(measurement)
 
